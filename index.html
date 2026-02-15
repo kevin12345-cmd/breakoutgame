@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Breakout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <canvas id="game" width="520" height="360"></canvas>
+
+    <div class="hud">
+      <div>Score: <span id="score">0</span></div>
+      <div>Lives: <span id="lives">3</span></div>
+      <div>Level: <span id="level">1</span></div>
+
+      <!-- NEW: High Score -->
+      <div>High: <span id="highscore">0</span></div>
+
+      <div class="hint">← → / A D • Pause: P • Restart: R • Click once for sound</div>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="menu" class="menu">
+      <div class="menu-card">
+        <div class="menu-title">BREAKOUT</div>
+        <div class="menu-sub">
+          Power-ups: <b>W</b> widen • <b>M</b> multiball • <b>S</b> slow • <b>L</b> life • <b>N</b> nuke (rare)
+        </div>
+        <div class="menu-sub">
+          Explosive bricks: <span class="chip">💥 yellow</span> detonate nearby bricks
+        </div>
+
+        <!-- NEW: Difficulty dropdown -->
+        <div style="margin-top: 12px;">
+          <div style="font-size: 13px; opacity: 0.9; margin-bottom: 6px;">Difficulty</div>
+          <select id="difficultySelect" style="
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.95);
+            width: 160px;
+            cursor: pointer;
+          ">
+            <option value="Easy">Easy</option>
+            <option value="Normal">Normal</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <div style="font-size: 12px; opacity: 0.7; margin-top: 6px;">
+            Hard = faster ball + smaller paddle
+          </div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="startBtn" class="btn">Start</button>
+          <button id="soundBtn" class="btn btn-ghost">Sound: On</button>
+        </div>
+
+        <div class="menu-foot">
+          Tip: Level 4+ keeps bricks higher so you get reaction time.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
